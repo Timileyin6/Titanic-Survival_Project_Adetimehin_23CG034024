@@ -6,6 +6,7 @@ and receive a survival probability prediction.
 """
 
 from flask import Flask, render_template, request
+from typing import Dict, Optional, Any
 import joblib
 import os
 import pandas as pd
@@ -18,11 +19,12 @@ logger = logging.getLogger(__name__)
 app = Flask(__name__)
 
 # Configuration
-MODEL_PATH = "model/titanic_survival_model.pkl"
-PORT = int(os.environ.get("PORT", 5000))
-DEBUG_MODE = os.environ.get("FLASK_ENV", "development") == "development"
+MODEL_PATH: str = "model/titanic_survival_model.pkl"
+PORT: int = int(os.environ.get("PORT", 5000))
+DEBUG_MODE: bool = os.environ.get("FLASK_ENV", "development") == "development"
 
 # Load trained model
+model: Optional[Any] = None
 try:
     model = joblib.load(MODEL_PATH)
     logger.info(f"Model loaded successfully from {MODEL_PATH}")
@@ -31,7 +33,7 @@ except FileNotFoundError:
     model = None
 
 
-def format_passenger_input(form_data):
+def format_passenger_input(form_data: Any) -> Dict[str, Any]:
     """Convert form data to structured passenger record.
     
     Args:
@@ -55,7 +57,7 @@ def format_passenger_input(form_data):
         raise ValueError(f"Invalid form data: {str(e)}")
 
 
-def make_prediction(passenger_data):
+def make_prediction(passenger_data: Dict[str, Any]) -> str:
     """Generate survival prediction for passenger.
     
     Args:
@@ -77,14 +79,14 @@ def make_prediction(passenger_data):
 
 
 @app.route("/", methods=["GET", "POST"])
-def home():
+def home() -> tuple:
     """Handle home page GET/POST requests.
     
     Returns:
         Rendered template with prediction result (if available)
     """
-    result = None
-    error = None
+    result: Optional[str] = None
+    error: Optional[str] = None
 
     if request.method == "POST":
         try:

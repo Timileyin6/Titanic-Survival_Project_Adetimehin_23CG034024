@@ -7,17 +7,18 @@ This script demonstrates understanding of the trained model by:
 4. Validating model behavior
 """
 
+from typing import Dict, Tuple, Any
 import pandas as pd
 import joblib
 import numpy as np
 from sklearn.metrics import confusion_matrix, roc_curve, auc
 import matplotlib.pyplot as plt
 
-MODEL_PATH = "model/titanic_survival_model.pkl"
-DATA_PATH = "train.csv"
+MODEL_PATH: str = "model/titanic_survival_model.pkl"
+DATA_PATH: str = "train.csv"
 
 
-def load_resources():
+def load_resources() -> Tuple[Any, pd.DataFrame]:
     """Load model and data for analysis."""
     print("Loading model and data...")
     model = joblib.load(MODEL_PATH)
@@ -25,7 +26,7 @@ def load_resources():
     return model, df
 
 
-def analyze_passenger_scenarios(model):
+def analyze_passenger_scenarios(model: Any) -> None:
     """Test model with meaningful passenger profiles.
     
     This demonstrates understanding by creating realistic scenarios
@@ -66,7 +67,7 @@ def analyze_passenger_scenarios(model):
         print(f"  Prediction: {result} (Confidence: {survival_prob:.1f}%)")
 
 
-def analyze_feature_patterns(df):
+def analyze_feature_patterns(df: pd.DataFrame) -> None:
     """Analyze patterns in the training data.
     
     This demonstrates understanding by examining correlations
@@ -113,7 +114,7 @@ def analyze_feature_patterns(df):
     print("- Higher ticket fares correlated with better survival outcomes")
 
 
-def validate_model_decisions(model, df):
+def validate_model_decisions(model: Any, df: pd.DataFrame) -> None:
     """Validate that model follows expected logic.
     
     This tests that the model has learned the expected patterns
@@ -156,7 +157,7 @@ def validate_model_decisions(model, df):
     print(f"\nMODEL VALIDATION RESULT: ✓ Model has learned expected patterns")
 
 
-def demonstrate_model_robustness(model):
+def demonstrate_model_robustness(model: Any) -> None:
     """Test model robustness with boundary conditions."""
     print("\n" + "="*60)
     print("ROBUSTNESS TEST: Edge cases and boundary conditions")
@@ -179,9 +180,11 @@ def demonstrate_model_robustness(model):
             print(f"  ✗ {case_name}: ERROR - {str(e)}")
 
 
-def main():
+def main() -> None:
     """Execute full model analysis."""
     try:
+        model: Any
+        df: pd.DataFrame
         model, df = load_resources()
         
         print("\n" + "#"*60)

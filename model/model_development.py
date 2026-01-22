@@ -4,6 +4,7 @@ This script handles data loading, preprocessing, model training, and
 evaluation for the Titanic survival prediction system.
 """
 
+from typing import List
 import pandas as pd
 import joblib
 import logging
@@ -20,20 +21,20 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Configuration
-DATA_PATH = "train.csv"
-MODEL_OUTPUT_PATH = "titanic_survival_model.pkl"
-TEST_SIZE = 0.2
-RANDOM_STATE = 42
-MAX_ITERATIONS = 1000
+DATA_PATH: str = "train.csv"
+MODEL_OUTPUT_PATH: str = "titanic_survival_model.pkl"
+TEST_SIZE: float = 0.2
+RANDOM_STATE: int = 42
+MAX_ITERATIONS: int = 1000
 
 # Feature definitions
-INPUT_FEATURES = ["Pclass", "Sex", "Age", "Fare", "Embarked"]
-TARGET_COLUMN = "Survived"
-NUMERIC_FEATURES = ["Pclass", "Age", "Fare"]
-CATEGORICAL_FEATURES = ["Sex", "Embarked"]
+INPUT_FEATURES: List[str] = ["Pclass", "Sex", "Age", "Fare", "Embarked"]
+TARGET_COLUMN: str = "Survived"
+NUMERIC_FEATURES: List[str] = ["Pclass", "Age", "Fare"]
+CATEGORICAL_FEATURES: List[str] = ["Sex", "Embarked"]
 
 
-def load_and_prepare_data(data_path):
+def load_and_prepare_data(data_path: str) -> pd.DataFrame:
     """Load Titanic dataset and select relevant features.
     
     Args:
@@ -52,7 +53,7 @@ def load_and_prepare_data(data_path):
     return df
 
 
-def handle_missing_values(df):
+def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
     """Impute missing values in dataset.
     
     Args:
@@ -76,7 +77,7 @@ def handle_missing_values(df):
     return df
 
 
-def build_preprocessing_pipeline():
+def build_preprocessing_pipeline() -> ColumnTransformer:
     """Create feature preprocessing pipeline.
     
     Returns:
@@ -91,7 +92,7 @@ def build_preprocessing_pipeline():
     return preprocessor
 
 
-def build_model_pipeline(preprocessor):
+def build_model_pipeline(preprocessor: ColumnTransformer) -> Pipeline:
     """Create complete ML pipeline (preprocessing + model).
     
     Args:
@@ -110,7 +111,8 @@ def build_model_pipeline(preprocessor):
     return pipeline
 
 
-def train_and_evaluate_model(pipeline, X_train, X_test, y_train, y_test):
+def train_and_evaluate_model(pipeline: Pipeline, X_train: pd.DataFrame, X_test: pd.DataFrame, 
+                             y_train: pd.Series, y_test: pd.Series) -> Pipeline:
     """Train model and generate evaluation metrics.
     
     Args:
@@ -132,7 +134,7 @@ def train_and_evaluate_model(pipeline, X_train, X_test, y_train, y_test):
     return pipeline
 
 
-def save_and_verify_model(pipeline, output_path):
+def save_and_verify_model(pipeline: Pipeline, output_path: str) -> Pipeline:
     """Save model and verify it can be reloaded.
     
     Args:
@@ -149,7 +151,7 @@ def save_and_verify_model(pipeline, output_path):
     return loaded_pipeline
 
 
-def main():
+def main() -> None:
     """Execute full model development pipeline."""
     try:
         # Load and prepare data
